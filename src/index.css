@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #0ea5e9;
+  --color-brand-strong: #0f172a;
+  --color-brand-soft: #e0f2fe;
+  --color-anchor: #0f172a;
+  --color-body: #334155;
+  --color-surface: #f8fafc;
+  --color-line: #e2e8f0;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-body);
+  }
+
+  ::selection {
+    background-color: var(--color-brand);
+    color: var(--color-anchor);
+  }
+}
+
+.custom-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.custom-cursor-dot,
+.custom-cursor-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.custom-cursor-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0284c7;
+}
+
+.custom-cursor-ring {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #0ea5e9;
+  border-radius: 50%;
+  background: rgb(224 242 254 / 18%);
+  transition:
+    width 180ms ease,
+    height 180ms ease,
+    border-radius 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    opacity 180ms ease;
+}
+
+.custom-cursor-ring::after {
+  content: attr(data-label);
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.custom-cursor[data-visible='true'] .custom-cursor-dot,
+.custom-cursor[data-visible='true'] .custom-cursor-ring {
+  opacity: 1;
+}
+
+.custom-cursor-ring[data-hover='true'] {
+  width: 52px;
+  height: 52px;
+  border-color: rgb(14 165 233 / 75%);
+  background: rgb(14 165 233 / 15%);
+}
+
+.custom-cursor-ring[data-pill='true'] {
+  width: auto;
+  min-width: 52px;
+  height: 38px;
+  padding: 0 14px;
+  border-color: #0ea5e9;
+  border-radius: 999px;
+  background: #0ea5e9;
+}
+
+.custom-cursor-ring[data-pill='true']::after {
+  content: attr(data-label);
+}
+
+.custom-cursor[data-visible='true'] .custom-cursor-dot {
+  opacity: 1;
+}
+
+.custom-cursor[data-visible='true'] .custom-cursor-ring[data-pill='true'] ~ .custom-cursor-dot {
+  opacity: 0;
+}
+
+@media (pointer: coarse) {
+  .custom-cursor {
+    display: none;
+  }
+}
+
+

@@ -1,0 +1,8 @@
+{
+  "name": "Meridian People — HR & Talent Consulting",
+  "description": "Strategic HR advisory, executive talent acquisition, organizational culture, and compliance consulting for scaling businesses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
