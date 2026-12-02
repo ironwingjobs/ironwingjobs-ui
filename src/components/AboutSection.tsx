@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import { Check, Eye, Target, Users } from "lucide-react";
+import { Check, Eye, Settings, Target, Users } from "lucide-react";
 
-const ABOUT_IMAGE = "/src/assets/images/about_hr_workshop_1795851567027.jpg";
+const ABOUT_IMAGE = "/src/assets/images/about_hr_workshop.png";
 
 const CORE_VALUES = [
   {
@@ -40,6 +40,40 @@ export function AboutSection() {
       id="about"
       className="relative isolate overflow-hidden bg-white py-20 lg:py-28"
     >
+      <motion.div
+        aria-hidden="true"
+        animate={{ rotate: 360, y: [0, -18, 0] }}
+        transition={{
+          rotate: { duration: 36, ease: "linear", repeat: Infinity },
+          y: { duration: 8, ease: "easeInOut", repeat: Infinity },
+        }}
+        className="pointer-events-none absolute -right-8 top-[8%] z-0 h-36 w-36 select-none text-sky-500/10 sm:right-[5%] sm:h-52 sm:w-52"
+      >
+        <Settings className="h-full w-full" fill="currentColor" strokeWidth={1} />
+      </motion.div>
+      <motion.div
+        aria-hidden="true"
+        animate={{ rotate: -360, y: [0, 14, 0] }}
+        transition={{
+          rotate: { duration: 28, ease: "linear", repeat: Infinity },
+          y: { duration: 9, ease: "easeInOut", repeat: Infinity },
+        }}
+        className="pointer-events-none absolute left-[42%] top-[43%] z-0 hidden h-24 w-24 select-none text-cyan-500/10 md:block sm:h-32 sm:w-32"
+      >
+        <Settings className="h-full w-full" fill="currentColor" strokeWidth={1} />
+      </motion.div>
+      <motion.div
+        aria-hidden="true"
+        animate={{ rotate: 360, y: [0, -12, 0] }}
+        transition={{
+          rotate: { duration: 24, ease: "linear", repeat: Infinity },
+          y: { duration: 7, ease: "easeInOut", repeat: Infinity },
+        }}
+        className="pointer-events-none absolute bottom-[12%] right-[22%] z-0 h-16 w-16 select-none text-sky-600/10 sm:h-24 sm:w-24"
+      >
+        <Settings className="h-full w-full" fill="currentColor" strokeWidth={1} />
+      </motion.div>
+
       <div className="relative z-10 mx-auto max-w-6xl px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <motion.div

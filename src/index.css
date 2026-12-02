@@ -12,6 +12,16 @@
   --color-line: #e2e8f0;
 }
 
+.hero-grid-pattern {
+  background-image:
+    radial-gradient(circle, rgb(125 211 252 / 18%) 1px, transparent 1.2px),
+    linear-gradient(rgb(125 211 252 / 6%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(125 211 252 / 6%) 1px, transparent 1px);
+  background-position: center center;
+  background-size: 24px 24px, 96px 96px, 96px 96px;
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 76%);
+}
+
 @layer base {
   body {
     background-color: var(--color-surface);

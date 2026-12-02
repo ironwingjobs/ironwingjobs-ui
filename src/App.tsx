@@ -11,7 +11,6 @@ import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { WhyChooseUsSection } from './components/WhyChooseUsSection';
 import { ServicesSection } from './components/ServicesSection';
-import { AchievementsSection } from './components/AchievementsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { CustomCursor } from './components/CustomCursor';
@@ -22,7 +21,6 @@ const OBSERVED_SECTIONS: SectionId[] = [
   'about',
   'why-choose-us',
   'services',
-  'achievements',
   'contact',
 ];
 
@@ -87,10 +85,8 @@ export default function App() {
           <AboutSection />
           <WhyChooseUsSection />
           <ServicesSection onSelectService={handleSelectService} />
-          <AchievementsSection />
           <ContactSection
             selectedInquiryType={selectedInquiryType}
-            onInquiryTypeChange={setSelectedInquiryType}
           />
         </main>
         <Footer onNavigate={scrollToSection} onSelectService={handleSelectService} />

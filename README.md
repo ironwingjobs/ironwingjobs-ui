@@ -18,3 +18,9 @@ View your app in AI Studio: https://ai.studio/apps/2f6567ff-3687-49a4-9cce-ee414
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+
+Contact form delivery uses EmailJS. Set `VITE_EMAILJS_SERVICE_ID`,
+`VITE_EMAILJS_TEMPLATE_ID`, and `VITE_EMAILJS_PUBLIC_KEY` in `.env.local` using
+the values from your EmailJS account. Configure the template's **Form File
+Attachment** parameter as `resume` to receive uploaded resumes. The template
+can use `submissionType` and `inquiryType` as template variables.

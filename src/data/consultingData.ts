@@ -3,7 +3,6 @@ export type SectionId =
   | "about"
   | "why-choose-us"
   | "services"
-  | "achievements"
   | "contact";
 
 export interface NavItem {
@@ -18,29 +17,6 @@ export interface ServiceItem {
   description: string;
   inquiryCategory: InquiryType;
   iconName: "Users" | "Factory" | "Wrench" | "Timer" | "Briefcase" | "UsersRound";
-}
-
-export interface MetricItem {
-  id: string;
-  value: number;
-  suffix: string;
-  label: string;
-  context: string;
-}
-
-export interface MilestoneItem {
-  id: string;
-  year: string;
-  title: string;
-  detail: string;
-}
-
-export interface TestimonialItem {
-  id: string;
-  quote: string;
-  author: string;
-  role: string;
-  company: string;
 }
 
 export type InquiryType =
@@ -74,7 +50,6 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "about", label: "About" },
   { id: "why-choose-us", label: "Why Choose Us" },
   { id: "services", label: "Services" },
-  { id: "achievements", label: "Achievements" },
 ];
 
 export const SERVICES: ServiceItem[] = [
@@ -131,80 +106,6 @@ export const SERVICES: ServiceItem[] = [
       "Managing high-volume hiring requirements through structured sourcing, screening, coordination, and candidate selection.",
     inquiryCategory: "Bulk Recruitment",
     iconName: "UsersRound",
-  },
-];
-
-export const METRICS: MetricItem[] = [
-  {
-    id: "placements",
-    value: 540,
-    suffix: "+",
-    label: "Senior & Specialist Placements",
-    context: "Across engineering, finance, and GTM leadership",
-  },
-  {
-    id: "retention",
-    value: 98,
-    suffix: "%",
-    label: "Client Retention Rate",
-    context: "Multi-year advisory partnerships since 2012",
-  },
-  {
-    id: "partners",
-    value: 65,
-    suffix: "+",
-    label: "Partner Organizations",
-    context: "From Series A ventures to 800-person enterprises",
-  },
-  {
-    id: "experience",
-    value: 14,
-    suffix: "+",
-    label: "Years of Advisory Practice",
-    context: "Dedicated people operations & talent architecture",
-  },
-];
-
-export const MILESTONES: MilestoneItem[] = [
-  {
-    id: "shrm-2025",
-    year: "2025",
-    title: "Workplace Excellence Advisory Award",
-    detail:
-      "Recognized for designing hybrid retention frameworks that lifted client 18-month tenure by 24% across 19 tech portfolios.",
-  },
-  {
-    id: "compliance-2024",
-    year: "2024",
-    title: "Zero-Finding Multi-State Audits",
-    detail:
-      "Maintained a 100% clean audit record across 12 US jurisdictions for all retained payroll and labor compliance clients.",
-  },
-  {
-    id: "benchmark-2023",
-    year: "2023",
-    title: "42% Faster Executive Time-to-Hire",
-    detail:
-      "Reduced average VP and Director search duration from 96 days to 55 days through structured pre-vetted talent pipelines.",
-  },
-];
-
-export const TESTIMONIALS: TestimonialItem[] = [
-  {
-    id: "t1",
-    quote:
-      "HR Consultent rebuilt our engineering hiring rubric and multi-state onboarding in eight weeks. Our offer acceptance rate climbed from 68% to 91% in two quarters.",
-    author: "Elena Vance",
-    role: "Chief Operating Officer",
-    company: "Northstar Grid Systems",
-  },
-  {
-    id: "t2",
-    quote:
-      "Having a fractional people partner who handles both executive search and board-level compensation bands gave our leadership team immediate operational calm.",
-    author: "David Park",
-    role: "Co-Founder & CEO",
-    company: "Harborline Logistics",
   },
 ];
 
