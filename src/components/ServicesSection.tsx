@@ -25,8 +25,11 @@ const ICON_MAP: Record<ServiceItem['iconName'], typeof Users> = {
 
 export function ServicesSection({ onSelectService }: ServicesSectionProps) {
   return (
-    <section id="services" className="py-20 lg:py-28 bg-surface">
-      <div className="max-w-6xl mx-auto px-6 lg:px-8">
+    <section
+      id="services"
+      className="bg-surface py-20 lg:py-28"
+    >
+      <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}

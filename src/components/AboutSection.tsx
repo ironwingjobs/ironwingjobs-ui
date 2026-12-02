@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import { Check, Eye, Settings, Target, Users } from "lucide-react";
+import { Check, Eye, Target, Users } from "lucide-react";
+import { GearDecoration } from "./GearDecoration";
 
 const ABOUT_IMAGE = "/src/assets/images/about_hr_workshop.png";
 
@@ -40,42 +41,19 @@ export function AboutSection() {
       id="about"
       className="relative isolate overflow-hidden bg-white py-20 lg:py-28"
     >
-      <motion.div
-        aria-hidden="true"
-        animate={{ rotate: 360, y: [0, -18, 0] }}
-        transition={{
-          rotate: { duration: 36, ease: "linear", repeat: Infinity },
-          y: { duration: 8, ease: "easeInOut", repeat: Infinity },
-        }}
-        className="pointer-events-none absolute -right-8 top-[8%] z-0 h-36 w-36 select-none text-sky-500/10 sm:right-[5%] sm:h-52 sm:w-52"
-      >
-        <Settings className="h-full w-full" fill="currentColor" strokeWidth={1} />
-      </motion.div>
-      <motion.div
-        aria-hidden="true"
-        animate={{ rotate: -360, y: [0, 14, 0] }}
-        transition={{
-          rotate: { duration: 28, ease: "linear", repeat: Infinity },
-          y: { duration: 9, ease: "easeInOut", repeat: Infinity },
-        }}
-        className="pointer-events-none absolute left-[42%] top-[43%] z-0 hidden h-24 w-24 select-none text-cyan-500/10 md:block sm:h-32 sm:w-32"
-      >
-        <Settings className="h-full w-full" fill="currentColor" strokeWidth={1} />
-      </motion.div>
-      <motion.div
-        aria-hidden="true"
-        animate={{ rotate: 360, y: [0, -12, 0] }}
-        transition={{
-          rotate: { duration: 24, ease: "linear", repeat: Infinity },
-          y: { duration: 7, ease: "easeInOut", repeat: Infinity },
-        }}
-        className="pointer-events-none absolute bottom-[12%] right-[22%] z-0 h-16 w-16 select-none text-sky-600/10 sm:h-24 sm:w-24"
-      >
-        <Settings className="h-full w-full" fill="currentColor" strokeWidth={1} />
-      </motion.div>
+      <div className="relative mx-auto max-w-6xl px-6 lg:px-8">
+        <GearDecoration
+          direction="clockwise"
+          duration={36}
+          className="right-0 top-0 h-52 w-52 sm:h-72 sm:w-72 lg:h-96 lg:w-96"
+        />
+        <GearDecoration
+          direction="counterclockwise"
+          duration={48}
+          className="bottom-0 left-0 h-40 w-40 sm:h-60 sm:w-60 lg:h-72 lg:w-72"
+        />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -156,7 +134,7 @@ export function AboutSection() {
           </motion.div>
         </div>
 
-        <div className="mt-16 space-y-8 md:mt-20">
+        <div className="relative z-10 mt-16 space-y-8 md:mt-20">
           <motion.article
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -208,7 +186,7 @@ export function AboutSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-8 w-full"
+          className="relative z-10 mt-8 w-full"
         >
           <div className="flex items-center gap-3">
             <span className="text-brand-strong">
@@ -218,6 +196,7 @@ export function AboutSection() {
               Our Core Values
             </h3>
           </div>
+
 
           <ul className="mt-5 space-y-4">
             {CORE_VALUES.map((value) => (
