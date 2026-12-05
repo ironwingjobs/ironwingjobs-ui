@@ -1,15 +1,14 @@
-import { Linkedin, Instagram } from 'lucide-react';
+import { Linkedin, Instagram } from "lucide-react";
 import {
   COMPANY_INFO,
   NAV_ITEMS,
   SERVICES,
-  type InquiryType,
   type SectionId,
-} from '../data/consultingData';
+} from "../data/consultingData";
 
 interface FooterProps {
   onNavigate: (sectionId: SectionId) => void;
-  onSelectService: (inquiryType: InquiryType) => void;
+  onSelectService: () => void;
 }
 
 function XLogoIcon({ className }: { className?: string }) {
@@ -43,7 +42,7 @@ export function Footer({ onNavigate, onSelectService }: FooterProps) {
               href="#home"
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate('home');
+                onNavigate("home");
               }}
               className="font-display text-lg font-bold tracking-tight text-white inline-block"
             >
@@ -85,7 +84,9 @@ export function Footer({ onNavigate, onSelectService }: FooterProps) {
 
           {/* Column 2: Quick Anchor Links */}
           <div className="lg:col-span-2">
-            <h4 className="font-display text-sm font-semibold text-white">Navigation</h4>
+            <h4 className="font-display text-sm font-semibold text-white">
+              Navigation
+            </h4>
             <ul className="mt-4 space-y-2.5 text-sm">
               {NAV_ITEMS.map((item) => (
                 <li key={item.id}>
@@ -106,7 +107,7 @@ export function Footer({ onNavigate, onSelectService }: FooterProps) {
                   href="#contact"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate('contact');
+                    onNavigate("contact");
                   }}
                   className="hover:text-brand transition-colors"
                 >
@@ -118,7 +119,9 @@ export function Footer({ onNavigate, onSelectService }: FooterProps) {
 
           {/* Column 3: Service Links */}
           <div className="lg:col-span-3">
-            <h4 className="font-display text-sm font-semibold text-white">Practice Areas</h4>
+            <h4 className="font-display text-sm font-semibold text-white">
+              Practice Areas
+            </h4>
             <ul className="mt-4 space-y-2.5 text-sm">
               {SERVICES.map((service) => (
                 <li key={service.id}>
@@ -126,7 +129,7 @@ export function Footer({ onNavigate, onSelectService }: FooterProps) {
                     href="#contact"
                     onClick={(e) => {
                       e.preventDefault();
-                      onSelectService(service.inquiryCategory);
+                      onSelectService();
                     }}
                     className="hover:text-brand transition-colors"
                   >
@@ -139,7 +142,9 @@ export function Footer({ onNavigate, onSelectService }: FooterProps) {
 
           {/* Column 4: Office Details */}
           <div className="lg:col-span-3">
-            <h4 className="font-display text-sm font-semibold text-white">Office Address</h4>
+            <h4 className="font-display text-sm font-semibold text-white">
+              Office Address
+            </h4>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li className="leading-relaxed">{COMPANY_INFO.address}</li>
               <li>
@@ -158,7 +163,9 @@ export function Footer({ onNavigate, onSelectService }: FooterProps) {
                   {COMPANY_INFO.email}
                 </a>
               </li>
-              <li className="text-xs text-slate-400 pt-1 tabular-nums">{COMPANY_INFO.hours}</li>
+              <li className="text-xs text-slate-400 pt-1 tabular-nums">
+                {COMPANY_INFO.hours}
+              </li>
             </ul>
           </div>
         </div>
@@ -167,7 +174,7 @@ export function Footer({ onNavigate, onSelectService }: FooterProps) {
           <p>
             &copy; {currentYear} {COMPANY_INFO.name} LLC. All rights reserved.
           </p>
-          <p>San Francisco · New York · Austin</p>
+          <p>India</p>
         </div>
       </div>
     </footer>

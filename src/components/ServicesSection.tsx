@@ -8,10 +8,10 @@ import {
   UsersRound,
   ArrowUpRight,
 } from 'lucide-react';
-import { SERVICES, type InquiryType, type ServiceItem } from '../data/consultingData';
+import { SERVICES, type ServiceItem } from '../data/consultingData';
 
 interface ServicesSectionProps {
-  onSelectService: (inquiryType: InquiryType) => void;
+  onSelectService: () => void;
 }
 
 const ICON_MAP: Record<ServiceItem['iconName'], typeof Users> = {
@@ -54,7 +54,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                 key={service.id}
                 type="button"
                 data-cursor="Explore"
-                onClick={() => onSelectService(service.inquiryCategory)}
+                onClick={onSelectService}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}

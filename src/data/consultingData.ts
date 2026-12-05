@@ -16,7 +16,13 @@ export interface ServiceItem {
   title: string;
   description: string;
   inquiryCategory: InquiryType;
-  iconName: "Users" | "Factory" | "Wrench" | "Timer" | "Briefcase" | "UsersRound";
+  iconName:
+    | "Users"
+    | "Factory"
+    | "Wrench"
+    | "Timer"
+    | "Briefcase"
+    | "UsersRound";
 }
 
 export type InquiryType =
@@ -29,13 +35,13 @@ export type InquiryType =
   | "General Inquiry";
 
 export const COMPANY_INFO = {
-  name: "HR Consultent",
+  name: "Ironwing Jobs",
   tagline:
     "Strategic people advisory, talent acquisition, and organizational compliance for high-growth teams.",
-  phone: "9600751197",
+  phone: "+91 9600751197",
   phoneHref: "tel:+919600751197",
-  email: "advisory@hrconsultent.com",
-  emailHref: "mailto:advisory@hrconsultent.com",
+  email: "info@ironwingjobs.com",
+  emailHref: "mailto:info@ironwingjobs.com",
   address: "No 114, Keela Street, Usilankulam, Thoothukudi - 627951",
   hours: "Mon – Fri · 8:30 AM – 6:00 PM PT",
   socials: [

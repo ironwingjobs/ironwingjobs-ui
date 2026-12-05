@@ -1,26 +1,49 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Ironwing Jobs
 
-# Run and deploy your AI Studio app
+Recruitment and staffing services website built with React, TypeScript, and Vite.
 
-This contains everything you need to run your app locally.
+## Development
 
-View your app in AI Studio: https://ai.studio/apps/2f6567ff-3687-49a4-9cce-ee4143697d48
+Requires Node.js compatible with the installed Vite version.
 
-## Run Locally
+```sh
+npm install
+npm run dev
+```
 
-**Prerequisites:**  Node.js
+Contact form delivery uses EmailJS. Copy `.env.example` to `.env.local` and set
+the EmailJS service ID, template ID, and public key.
 
+## EmailJS template
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Set **To Email** to your recruiting inbox, **Reply To** to `{{email}}`, and use
+a subject such as `New candidate inquiry: {{fullName}}`. Use these variables in
+the message content:
 
-Contact form delivery uses EmailJS. Set `VITE_EMAILJS_SERVICE_ID`,
-`VITE_EMAILJS_TEMPLATE_ID`, and `VITE_EMAILJS_PUBLIC_KEY` in `.env.local` using
-the values from your EmailJS account. Configure the template's **Form File
-Attachment** parameter as `resume` to receive uploaded resumes. The template
-can use `submissionType` and `inquiryType` as template variables.
+```text
+New candidate inquiry
+
+Full Name: {{fullName}}
+Email: {{email}}
+Phone: {{phone}}
+Department / Industry: {{department}}
+Years of Experience: {{yearsOfExperience}}
+
+Message:
+{{message}}
+```
+
+Use the EmailJS service's configured sender address for **From Email**; the
+applicant's address belongs in **Reply To**.
+
+## Production
+
+```sh
+npm run lint
+npm run build
+npm run preview
+```
+
+Deploy the generated `dist/` directory to a static hosting provider. EmailJS
+configuration values prefixed with `VITE_` are included in the browser build;
+use only the EmailJS public key here, never a private credential.

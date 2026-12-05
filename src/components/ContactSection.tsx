@@ -1,4 +1,4 @@
-import { useRef, useState, type ChangeEvent, type DragEvent, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import emailjs from "@emailjs/browser";
 import {
@@ -10,64 +10,47 @@ import {
   Loader2,
   Send,
   X,
-  Upload,
-  FileText,
 } from "lucide-react";
-import { COMPANY_INFO, type InquiryType } from "../data/consultingData";
+import { COMPANY_INFO } from "../data/consultingData";
 
-interface ContactSectionProps {
-  selectedInquiryType: InquiryType;
-}
-
-interface FormErrors {
-  resume?: string;
-}
+type FormField =
+  | "fullName"
+  | "email"
+  | "phone"
+  | "department"
+  | "yearsOfExperience"
+  | "message";
+type FormErrors = Partial<Record<FormField, string>>;
 
 const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+const inputClassName =
+  "w-full rounded-lg border bg-white px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-brand/20";
 
-const RESUME_ACCEPT =
-  ".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+function getInputClassName(hasError: boolean) {
+  return `${inputClassName} ${
+    hasError
+      ? "border-red-400 focus:border-red-500"
+      : "border-slate-300 focus:border-brand"
+  }`;
+}
 
-export function ContactSection({ selectedInquiryType }: ContactSectionProps) {
-  const [resumeFile, setResumeFile] = useState<File | null>(null);
+export function ContactSection() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [submissionError, setSubmissionError] = useState<string | null>(null);
-  const resumeInputRef = useRef<HTMLInputElement>(null);
 
-  const setResume = (file: File | undefined) => {
-    if (!file) return;
-    if (!/\.(pdf|docx?)$/i.test(file.name)) {
-      setResumeFile(null);
-      if (resumeInputRef.current) resumeInputRef.current.value = "";
-      setErrors({ resume: "Choose a PDF, DOC, or DOCX file." });
-      return;
-    }
-
-    setResumeFile(file);
-    setErrors({});
+  const clearFieldError = (field: FormField) => {
+    setErrors((currentErrors) => {
+      if (!currentErrors[field]) return currentErrors;
+      const nextErrors = { ...currentErrors };
+      delete nextErrors[field];
+      return nextErrors;
+    });
     setSubmissionError(null);
-  };
-
-  const handleResumeChange = (event: ChangeEvent<HTMLInputElement>) => {
-    setResume(event.target.files?.[0]);
-  };
-
-  const handleResumeDrop = (event: DragEvent<HTMLDivElement>) => {
-    event.preventDefault();
-    const file = event.dataTransfer.files[0];
-    if (!file) return;
-
-    const input = resumeInputRef.current;
-    if (input) {
-      const transfer = new DataTransfer();
-      transfer.items.add(file);
-      input.files = transfer.files;
-    }
-    setResume(file);
+    setSuccessMessage(null);
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -75,37 +58,86 @@ export function ContactSection({ selectedInquiryType }: ContactSectionProps) {
     setSuccessMessage(null);
     setSubmissionError(null);
 
-    if (!resumeFile) {
-      setErrors({ resume: "Please choose or drop your resume." });
+    const formElement = event.currentTarget;
+    const formData = new FormData(formElement);
+    const formValues = {
+      fullName: String(formData.get("fullName") ?? "").trim(),
+      email: String(formData.get("email") ?? "").trim(),
+      phone: String(formData.get("phone") ?? "").trim(),
+      department: String(formData.get("department") ?? "").trim(),
+      yearsOfExperience: String(formData.get("yearsOfExperience") ?? "").trim(),
+      message: String(formData.get("message") ?? "").trim(),
+    };
+    const nextErrors: FormErrors = {};
+
+    if (formValues.fullName.length < 2 || formValues.fullName.length > 100) {
+      nextErrors.fullName = "Enter a full name between 2 and 100 characters.";
+    }
+    if (
+      formValues.email.length > 254 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formValues.email)
+    ) {
+      nextErrors.email = "Enter a valid email address.";
+    }
+    const phoneDigits = formValues.phone.replace(/\D/g, "");
+    if (
+      !/^\+?[\d\s()-]+$/.test(formValues.phone) ||
+      formValues.phone.length > 24 ||
+      phoneDigits.length < 7 ||
+      phoneDigits.length > 15
+    ) {
+      nextErrors.phone = "Enter a valid phone number with 7 to 15 digits.";
+    }
+    if (formValues.department.length < 2 || formValues.department.length > 100) {
+      nextErrors.department = "Enter an industry between 2 and 100 characters.";
+    }
+    const yearsOfExperience = Number(formValues.yearsOfExperience);
+    if (
+      !formValues.yearsOfExperience ||
+      !Number.isFinite(yearsOfExperience) ||
+      yearsOfExperience < 0 ||
+      !Number.isInteger(yearsOfExperience * 2)
+    ) {
+      nextErrors.yearsOfExperience =
+        "Enter 0 or more years in 0.5-year increments.";
+    }
+    if (!formValues.message || formValues.message.length > 5000) {
+      nextErrors.message = "Enter a message of 5,000 characters or fewer.";
+    }
+
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
       return;
     }
 
-    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
+    if (
+      !EMAILJS_SERVICE_ID ||
+      !EMAILJS_TEMPLATE_ID ||
+      !EMAILJS_PUBLIC_KEY
+    ) {
       setSubmissionError(
         "Email delivery is not configured yet. Add the EmailJS service ID, template ID, and public key to the app environment.",
       );
       return;
     }
 
-    const formElement = event.currentTarget;
     setIsSubmitting(true);
 
     try {
-      await emailjs.sendForm(
+      await emailjs.send(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
-        formElement,
+        formValues,
         { publicKey: EMAILJS_PUBLIC_KEY },
       );
 
-      setSuccessMessage("Your resume has been sent to our team.");
-      setResumeFile(null);
+      setSuccessMessage("Thanks! Your details have been sent to our team.");
       setErrors({});
-      if (resumeInputRef.current) resumeInputRef.current.value = "";
+      formElement.reset();
     } catch (error) {
-      console.error("EmailJS resume submission failed:", error);
+      console.error("EmailJS form submission failed:", error);
       setSubmissionError(
-        "We couldn't send your resume. Please try again or contact us directly.",
+        "We couldn't send your details. Please try again or contact us directly.",
       );
     } finally {
       setIsSubmitting(false);
@@ -133,8 +165,8 @@ export function ContactSection({ selectedInquiryType }: ContactSectionProps) {
               Get in touch with IronWing Talent.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              Share your resume with our recruitment team and we will be in
-              touch as soon as possible.
+              Tell us about your experience and the industry you are interested
+              in, and our team will be in touch.
             </p>
 
             <div className="mt-10 space-y-6">
@@ -202,10 +234,10 @@ export function ContactSection({ selectedInquiryType }: ContactSectionProps) {
             className="lg:col-span-7 rounded-2xl border border-white/70 bg-white p-6 shadow-[0_28px_80px_-36px_rgba(56,189,248,0.55)] sm:p-9"
           >
             <h3 className="font-display text-xl font-semibold text-anchor">
-              Submit your resume
+              Tell us about yourself
             </h3>
             <p className="mt-1.5 text-sm text-body">
-              Upload a PDF, DOC, or DOCX file.
+              Complete the form and our recruitment team will contact you.
             </p>
 
             <AnimatePresence>
@@ -245,84 +277,153 @@ export function ContactSection({ selectedInquiryType }: ContactSectionProps) {
             <form
               onSubmit={handleSubmit}
               noValidate
-              encType="multipart/form-data"
               className="mt-7 space-y-5"
             >
-              <input type="hidden" name="submissionType" value="resume" />
-              <input
-                type="hidden"
-                name="inquiryType"
-                value={selectedInquiryType}
-              />
-
-              <div>
-                <label
-                  htmlFor="resume"
-                  className="mb-2 block text-sm font-medium text-anchor"
-                >
-                  Resume <span className="text-brand">*</span>
-                </label>
-                <div
-                  onDragOver={(event) => event.preventDefault()}
-                  onDrop={handleResumeDrop}
-                  className={`rounded-xl border border-dashed px-5 py-8 text-center transition-colors ${
-                    errors.resume
-                      ? "border-red-400 bg-red-50/50"
-                      : "border-slate-300 bg-slate-50/70 hover:border-brand"
-                  }`}
-                >
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="fullName" className="mb-2 block text-sm font-medium text-anchor">
+                    Full Name <span className="text-brand">*</span>
+                  </label>
                   <input
-                    ref={resumeInputRef}
-                    id="resume"
-                    name="resume"
-                    type="file"
-                    accept={RESUME_ACCEPT}
+                    id="fullName"
+                    name="fullName"
+                    type="text"
+                    autoComplete="name"
+                    minLength={2}
+                    maxLength={100}
                     required
-                    onChange={handleResumeChange}
-                    aria-invalid={Boolean(errors.resume)}
-                    aria-describedby={errors.resume ? "resume-error" : "resume-help"}
-                    className="sr-only"
+                    aria-invalid={Boolean(errors.fullName)}
+                    aria-describedby={errors.fullName ? "fullName-error" : undefined}
+                    onChange={() => clearFieldError("fullName")}
+                    className={getInputClassName(Boolean(errors.fullName))}
+                    placeholder="Your full name"
                   />
-                  {resumeFile ? (
-                    <div className="flex flex-wrap items-center justify-center gap-3 text-sm text-anchor">
-                      <FileText className="h-5 w-5 text-brand" aria-hidden="true" />
-                      <span className="max-w-[220px] truncate font-medium">
-                        {resumeFile.name}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setResumeFile(null);
-                          if (resumeInputRef.current) resumeInputRef.current.value = "";
-                          setErrors({});
-                        }}
-                        aria-label="Remove selected resume"
-                        className="rounded p-1 text-slate-500 hover:bg-slate-200 hover:text-slate-800"
-                      >
-                        <X className="h-4 w-4" aria-hidden="true" />
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="flex flex-col items-center gap-2">
-                      <Upload className="h-6 w-6 text-brand" aria-hidden="true" />
-                      <p className="text-sm text-body">
-                        Drop your resume here or{" "}
-                        <label
-                          htmlFor="resume"
-                          className="cursor-pointer font-semibold text-sky-700 underline underline-offset-2"
-                        >
-                          browse files
-                        </label>
-                      </p>
-                      <p id="resume-help" className="text-xs text-slate-500">
-                        PDF, DOC, or DOCX
-                      </p>
-                    </div>
+                  {errors.fullName && (
+                    <p id="fullName-error" className="mt-1.5 text-xs text-red-600">
+                      {errors.fullName}
+                    </p>
                   )}
                 </div>
-                {errors.resume && (
-                  <p id="resume-error" className="mt-1.5 text-xs text-red-600">
-                    {errors.resume}
+
+                <div>
+                  <label htmlFor="email" className="mb-2 block text-sm font-medium text-anchor">
+                    Email <span className="text-brand">*</span>
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    maxLength={254}
+                    required
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? "email-error" : undefined}
+                    onChange={() => clearFieldError("email")}
+                    className={getInputClassName(Boolean(errors.email))}
+                    placeholder="you@example.com"
+                  />
+                  {errors.email && (
+                    <p id="email-error" className="mt-1.5 text-xs text-red-600">
+                      {errors.email}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="phone" className="mb-2 block text-sm font-medium text-anchor">
+                    Phone Number <span className="text-brand">*</span>
+                  </label>
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    inputMode="tel"
+                    maxLength={24}
+                    required
+                    aria-invalid={Boolean(errors.phone)}
+                    aria-describedby={errors.phone ? "phone-error" : undefined}
+                    onChange={() => clearFieldError("phone")}
+                    className={getInputClassName(Boolean(errors.phone))}
+                    placeholder="+91 98765 43210"
+                  />
+                  {errors.phone && (
+                    <p id="phone-error" className="mt-1.5 text-xs text-red-600">
+                      {errors.phone}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="department" className="mb-2 block text-sm font-medium text-anchor">
+                    Department / Industry <span className="text-brand">*</span>
+                  </label>
+                  <input
+                    id="department"
+                    name="department"
+                    type="text"
+                    autoComplete="organization-title"
+                    minLength={2}
+                    maxLength={100}
+                    required
+                    aria-invalid={Boolean(errors.department)}
+                    aria-describedby={errors.department ? "department-error" : undefined}
+                    onChange={() => clearFieldError("department")}
+                    className={getInputClassName(Boolean(errors.department))}
+                    placeholder="e.g. Manufacturing, IT, Healthcare"
+                  />
+                  {errors.department && (
+                    <p id="department-error" className="mt-1.5 text-xs text-red-600">
+                      {errors.department}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="yearsOfExperience" className="mb-2 block text-sm font-medium text-anchor">
+                    Years of Experience <span className="text-brand">*</span>
+                  </label>
+                  <input
+                    id="yearsOfExperience"
+                    name="yearsOfExperience"
+                    type="number"
+                    min="0"
+                    step="0.5"
+                    inputMode="decimal"
+                    required
+                    aria-invalid={Boolean(errors.yearsOfExperience)}
+                    aria-describedby={errors.yearsOfExperience ? "yearsOfExperience-error" : undefined}
+                    onChange={() => clearFieldError("yearsOfExperience")}
+                    className={getInputClassName(Boolean(errors.yearsOfExperience))}
+                    placeholder="e.g. 3"
+                  />
+                  {errors.yearsOfExperience && (
+                    <p id="yearsOfExperience-error" className="mt-1.5 text-xs text-red-600">
+                      {errors.yearsOfExperience}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="message" className="mb-2 block text-sm font-medium text-anchor">
+                  Message <span className="text-brand">*</span>
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={4}
+                  maxLength={5000}
+                  required
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? "message-error" : undefined}
+                  onChange={() => clearFieldError("message")}
+                  className={`${getInputClassName(Boolean(errors.message))} resize-y`}
+                  placeholder="Tell us about your experience and the role you are looking for."
+                />
+                {errors.message && (
+                  <p id="message-error" className="mt-1.5 text-xs text-red-600">
+                    {errors.message}
                   </p>
                 )}
               </div>
@@ -344,7 +445,7 @@ export function ContactSection({ selectedInquiryType }: ContactSectionProps) {
                   ) : (
                     <>
                       <Send className="h-4 w-4" aria-hidden="true" />
-                      <span>Send Resume</span>
+                      <span>Send Inquiry</span>
                     </>
                   )}
                 </button>

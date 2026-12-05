@@ -14,7 +14,7 @@ import { ServicesSection } from './components/ServicesSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { CustomCursor } from './components/CustomCursor';
-import type { InquiryType, SectionId } from './data/consultingData';
+import type { SectionId } from './data/consultingData';
 
 const OBSERVED_SECTIONS: SectionId[] = [
   'home',
@@ -26,9 +26,6 @@ const OBSERVED_SECTIONS: SectionId[] = [
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('home');
-  const [selectedInquiryType, setSelectedInquiryType] = useState<InquiryType>(
-    'General Inquiry'
-  );
 
   useEffect(() => {
     const elements = OBSERVED_SECTIONS.map((id) => document.getElementById(id)).filter(
@@ -66,13 +63,9 @@ export default function App() {
     }
   }, []);
 
-  const handleSelectService = useCallback(
-    (inquiryType: InquiryType) => {
-      setSelectedInquiryType(inquiryType);
-      scrollToSection('contact');
-    },
-    [scrollToSection]
-  );
+  const handleSelectService = useCallback(() => {
+    scrollToSection('contact');
+  }, [scrollToSection]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -85,9 +78,7 @@ export default function App() {
           <AboutSection />
           <WhyChooseUsSection />
           <ServicesSection onSelectService={handleSelectService} />
-          <ContactSection
-            selectedInquiryType={selectedInquiryType}
-          />
+          <ContactSection />
         </main>
         <Footer onNavigate={scrollToSection} onSelectService={handleSelectService} />
       </div>
