@@ -41,16 +41,22 @@ export function AboutSection() {
       id="about"
       className="relative isolate overflow-hidden bg-white py-20 lg:py-28"
     >
-      <div className="relative mx-auto max-w-6xl px-6 lg:px-8">
+      <GearDecoration
+        direction="clockwise"
+        duration={36}
+        className="inset-x-0 top-0 bottom-80 m-auto h-64 w-64 sm:hidden"
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-6 lg:px-8">
         <GearDecoration
           direction="clockwise"
           duration={36}
-          className="right-0 top-0 h-52 w-52 sm:h-72 sm:w-72 lg:h-96 lg:w-96"
+          className="right-0 top-0 hidden h-52 w-52 sm:block sm:h-72 sm:w-72 lg:h-96 lg:w-96"
         />
         <GearDecoration
           direction="counterclockwise"
           duration={48}
-          className="bottom-0 left-0 h-40 w-40 sm:h-60 sm:w-60 lg:h-72 lg:w-72"
+          className="bottom-0 left-0 hidden h-40 w-40 sm:block sm:h-60 sm:w-60 lg:h-72 lg:w-72"
         />
 
         <div className="relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
@@ -196,7 +202,6 @@ export function AboutSection() {
               Our Core Values
             </h3>
           </div>
-
 
           <ul className="mt-5 space-y-4">
             {CORE_VALUES.map((value) => (

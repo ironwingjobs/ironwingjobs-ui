@@ -88,7 +88,10 @@ export function ContactSection() {
     ) {
       nextErrors.phone = "Enter a valid phone number with 7 to 15 digits.";
     }
-    if (formValues.department.length < 2 || formValues.department.length > 100) {
+    if (
+      formValues.department.length < 2 ||
+      formValues.department.length > 100
+    ) {
       nextErrors.department = "Enter an industry between 2 and 100 characters.";
     }
     const yearsOfExperience = Number(formValues.yearsOfExperience);
@@ -110,11 +113,7 @@ export function ContactSection() {
       return;
     }
 
-    if (
-      !EMAILJS_SERVICE_ID ||
-      !EMAILJS_TEMPLATE_ID ||
-      !EMAILJS_PUBLIC_KEY
-    ) {
+    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
       setSubmissionError(
         "Email delivery is not configured yet. Add the EmailJS service ID, template ID, and public key to the app environment.",
       );
@@ -124,12 +123,9 @@ export function ContactSection() {
     setIsSubmitting(true);
 
     try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        formValues,
-        { publicKey: EMAILJS_PUBLIC_KEY },
-      );
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, formValues, {
+        publicKey: EMAILJS_PUBLIC_KEY,
+      });
 
       setSuccessMessage("Thanks! Your details have been sent to our team.");
       setErrors({});
@@ -162,7 +158,7 @@ export function ContactSection() {
               Contact Us
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-950 text-balance sm:text-4xl">
-              Get in touch with IronWing Talent.
+              Get in touch with IronWing Engineering Recruitment.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
               Tell us about your experience and the industry you are interested
@@ -172,10 +168,16 @@ export function ContactSection() {
             <div className="mt-10 space-y-6">
               <div className="flex items-start gap-4">
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-sky-200 bg-white/80 text-sky-700">
-                  <MapPin className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+                  <MapPin
+                    className="w-5 h-5"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                 </span>
                 <div>
-                  <p className="text-sm font-semibold text-slate-900">Office Address</p>
+                  <p className="text-sm font-semibold text-slate-900">
+                    Office Address
+                  </p>
                   <p className="mt-0.5 text-sm leading-relaxed text-slate-600">
                     {COMPANY_INFO.address}
                   </p>
@@ -184,7 +186,11 @@ export function ContactSection() {
 
               <div className="flex items-start gap-4">
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-sky-200 bg-white/80 text-sky-700">
-                  <Mail className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+                  <Mail
+                    className="w-5 h-5"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                 </span>
                 <div>
                   <p className="text-sm font-semibold text-slate-900">Email</p>
@@ -199,7 +205,11 @@ export function ContactSection() {
 
               <div className="flex items-start gap-4">
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-sky-200 bg-white/80 text-sky-700">
-                  <Phone className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+                  <Phone
+                    className="w-5 h-5"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                 </span>
                 <div>
                   <p className="text-sm font-semibold text-slate-900">Phone</p>
@@ -214,10 +224,16 @@ export function ContactSection() {
 
               <div className="flex items-start gap-4">
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-sky-200 bg-white/80 text-sky-700">
-                  <Clock className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+                  <Clock
+                    className="w-5 h-5"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                 </span>
                 <div>
-                  <p className="text-sm font-semibold text-slate-900">Working Hours</p>
+                  <p className="text-sm font-semibold text-slate-900">
+                    Working Hours
+                  </p>
                   <p className="mt-0.5 text-sm text-slate-600 tabular-nums">
                     {COMPANY_INFO.hours}
                   </p>
@@ -250,7 +266,10 @@ export function ContactSection() {
                   className="mt-6 flex items-start justify-between gap-4 rounded-xl border border-emerald-200 bg-emerald-50/80 px-4 py-3.5 text-sm text-emerald-950"
                 >
                   <div className="flex items-center gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" aria-hidden="true" />
+                    <CheckCircle2
+                      className="w-5 h-5 text-emerald-700 shrink-0"
+                      aria-hidden="true"
+                    />
                     <p className="font-semibold">{successMessage}</p>
                   </div>
                   <button
@@ -274,14 +293,13 @@ export function ContactSection() {
               </p>
             )}
 
-            <form
-              onSubmit={handleSubmit}
-              noValidate
-              className="mt-7 space-y-5"
-            >
+            <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="fullName" className="mb-2 block text-sm font-medium text-anchor">
+                  <label
+                    htmlFor="fullName"
+                    className="mb-2 block text-sm font-medium text-anchor"
+                  >
                     Full Name <span className="text-brand">*</span>
                   </label>
                   <input
@@ -293,20 +311,28 @@ export function ContactSection() {
                     maxLength={100}
                     required
                     aria-invalid={Boolean(errors.fullName)}
-                    aria-describedby={errors.fullName ? "fullName-error" : undefined}
+                    aria-describedby={
+                      errors.fullName ? "fullName-error" : undefined
+                    }
                     onChange={() => clearFieldError("fullName")}
                     className={getInputClassName(Boolean(errors.fullName))}
                     placeholder="Your full name"
                   />
                   {errors.fullName && (
-                    <p id="fullName-error" className="mt-1.5 text-xs text-red-600">
+                    <p
+                      id="fullName-error"
+                      className="mt-1.5 text-xs text-red-600"
+                    >
                       {errors.fullName}
                     </p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="mb-2 block text-sm font-medium text-anchor">
+                  <label
+                    htmlFor="email"
+                    className="mb-2 block text-sm font-medium text-anchor"
+                  >
                     Email <span className="text-brand">*</span>
                   </label>
                   <input
@@ -330,7 +356,10 @@ export function ContactSection() {
                 </div>
 
                 <div>
-                  <label htmlFor="phone" className="mb-2 block text-sm font-medium text-anchor">
+                  <label
+                    htmlFor="phone"
+                    className="mb-2 block text-sm font-medium text-anchor"
+                  >
                     Phone Number <span className="text-brand">*</span>
                   </label>
                   <input
@@ -355,7 +384,10 @@ export function ContactSection() {
                 </div>
 
                 <div>
-                  <label htmlFor="department" className="mb-2 block text-sm font-medium text-anchor">
+                  <label
+                    htmlFor="department"
+                    className="mb-2 block text-sm font-medium text-anchor"
+                  >
                     Department / Industry <span className="text-brand">*</span>
                   </label>
                   <input
@@ -367,20 +399,28 @@ export function ContactSection() {
                     maxLength={100}
                     required
                     aria-invalid={Boolean(errors.department)}
-                    aria-describedby={errors.department ? "department-error" : undefined}
+                    aria-describedby={
+                      errors.department ? "department-error" : undefined
+                    }
                     onChange={() => clearFieldError("department")}
                     className={getInputClassName(Boolean(errors.department))}
                     placeholder="e.g. Manufacturing, IT, Healthcare"
                   />
                   {errors.department && (
-                    <p id="department-error" className="mt-1.5 text-xs text-red-600">
+                    <p
+                      id="department-error"
+                      className="mt-1.5 text-xs text-red-600"
+                    >
                       {errors.department}
                     </p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="yearsOfExperience" className="mb-2 block text-sm font-medium text-anchor">
+                  <label
+                    htmlFor="yearsOfExperience"
+                    className="mb-2 block text-sm font-medium text-anchor"
+                  >
                     Years of Experience <span className="text-brand">*</span>
                   </label>
                   <input
@@ -392,13 +432,22 @@ export function ContactSection() {
                     inputMode="decimal"
                     required
                     aria-invalid={Boolean(errors.yearsOfExperience)}
-                    aria-describedby={errors.yearsOfExperience ? "yearsOfExperience-error" : undefined}
+                    aria-describedby={
+                      errors.yearsOfExperience
+                        ? "yearsOfExperience-error"
+                        : undefined
+                    }
                     onChange={() => clearFieldError("yearsOfExperience")}
-                    className={getInputClassName(Boolean(errors.yearsOfExperience))}
+                    className={getInputClassName(
+                      Boolean(errors.yearsOfExperience),
+                    )}
                     placeholder="e.g. 3"
                   />
                   {errors.yearsOfExperience && (
-                    <p id="yearsOfExperience-error" className="mt-1.5 text-xs text-red-600">
+                    <p
+                      id="yearsOfExperience-error"
+                      className="mt-1.5 text-xs text-red-600"
+                    >
                       {errors.yearsOfExperience}
                     </p>
                   )}
@@ -406,7 +455,10 @@ export function ContactSection() {
               </div>
 
               <div>
-                <label htmlFor="message" className="mb-2 block text-sm font-medium text-anchor">
+                <label
+                  htmlFor="message"
+                  className="mb-2 block text-sm font-medium text-anchor"
+                >
                   Message <span className="text-brand">*</span>
                 </label>
                 <textarea
@@ -416,7 +468,9 @@ export function ContactSection() {
                   maxLength={5000}
                   required
                   aria-invalid={Boolean(errors.message)}
-                  aria-describedby={errors.message ? "message-error" : undefined}
+                  aria-describedby={
+                    errors.message ? "message-error" : undefined
+                  }
                   onChange={() => clearFieldError("message")}
                   className={`${getInputClassName(Boolean(errors.message))} resize-y`}
                   placeholder="Tell us about your experience and the role you are looking for."
@@ -439,7 +493,10 @@ export function ContactSection() {
                 >
                   {isSubmitting ? (
                     <>
-                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      <Loader2
+                        className="h-4 w-4 animate-spin"
+                        aria-hidden="true"
+                      />
                       <span>Sending...</span>
                     </>
                   ) : (
